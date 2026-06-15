@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    
+    <title>Wattpad - Login</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="view">
+        <div class="logo-container" style="margin-top: 10px; text-align: center;">
+            <span class="logo-text">wattpad<span class="logo-w">W</span></span>
+        </div>
+        
+        <button class="btn" style="margin-top: 30px;" onclick="alert('Google login simulation')">
+            <span><i class="fa-brands fa-google" style="color: #db4437;"></i></span> Log in with Google
+        </button>
+        <button class="btn btn-facebook" onclick="alert('Facebook login simulation')">
+            <i class="fa-brands fa-facebook-f"></i> Log in with Facebook
+        </button>
+        
+        <div class="divider">or</div>
+        
+        <div class="input-group">
+            <input type="text" id="email" class="input-field" placeholder="Email or username">
+        </div>
+        <div class="input-group">
+            <input type="password" id="pass" class="input-field" placeholder="Password">
+            <i class="fa-regular fa-eye password-eye" id="togglePassword"></i>
+        </div>
+
+        <button class="btn btn-dark" onclick="login()">Log in</button>
+        
+        <div class="forgot-pass" onclick="alert('Password reset simulation')">Forgot password?</div>
+         
+        <div class="footer-link" onclick="location.href='index.html'">
+            Don't have an account? <span style="color: #ff6122; font-weight: bold;">Sign up</span>
+        </div>
+    </div>
+
+    <script>
+    function login() {
+        const u = document.getElementById("email").value;
+        const p = document.getElementById("pass").value;
+
+        if (u === "titit_15" && p === "12345") {
+            window.location.href = "princess profile.html"; 
+        }
+        else if (u === "cziem_" && p === "67890") {
+            window.location.href = "profile.html";
+        }
+        else {
+            alert("Invalid username or password!");
+        }  
+    }
+
+    // Password view toggle
+    const togglePassword = document.getElementById('togglePassword');
+    const passwordInput = document.getElementById('pass');
+
+    togglePassword.addEventListener('click', function () {
+        const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+        passwordInput.setAttribute('type', type);
+        this.classList.toggle('fa-eye');
+        this.classList.toggle('fa-eye-slash');
+    });
+    </script>
+</body>
+</html>
